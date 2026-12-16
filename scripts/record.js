@@ -26,7 +26,7 @@ const OVERLAY = `
     tag.style.cssText = 'position:absolute;left:-4px;top:-40px;background:#E53935;color:#fff;font:700 19px "Noto Sans CJK TC",sans-serif;padding:4px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);';
     ring.appendChild(tag);
     document.documentElement.appendChild(ring);
-    addEventListener('mousemove', e => { cur.style.transform = 'translate(' + (e.clientX - 3) + 'px,' + (e.clientY - 2) + 'px)'; const h = document.getElementById('robot-halo'); if (h) h.style.transform = 'translate(' + (e.clientX - 28) + 'px,' + (e.clientY - 28) + 'px)'; }, true);
+    const __move = e => { cur.style.transform = 'translate(' + (e.clientX - 3) + 'px,' + (e.clientY - 2) + 'px)'; const h = document.getElementById('robot-halo'); if (h) h.style.transform = 'translate(' + (e.clientX - 28) + 'px,' + (e.clientY - 28) + 'px)'; }; addEventListener('mousemove', __move, true); addEventListener('pointermove', __move, true);
     addEventListener('mousedown', e => {
       [[64, '#E53935', 0], [96, '#F5B041', 110]].forEach(([size, color, delay]) => {
         const r = document.createElement('div');
